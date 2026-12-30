@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skydive 接力卡"
+  short_description: "把定好的方案交给 Skydive 演示，遇阻后在原对话接着规划"
+  default_prompt: "用 $skydive-handoff 把我们已经定好的方案整理成一屏可读的接力卡。"
