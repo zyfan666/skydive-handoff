@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 336" width="1280" height="336" role="img" aria-labelledby="title desc">
+  <title id="title">Skydive Handoff · 接力卡</title>
+  <desc id="desc">一张接力卡挂在红白降落伞下，越过蓝色山峰。聊好的方案，不用再讲一遍。</desc>
+  <style>
+    text { fill:#112d58; font-family:"Avenir Next", "Segoe UI", system-ui, sans-serif }
+    .tagline { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif }
+    @media (prefers-reduced-motion: no-preference) {
+      .chute { animation: glide 8s ease-in-out infinite }
+      @keyframes glide {
+        0%,100% { transform: translate(0,3px) rotate(-2deg) }
+        50% { transform: translate(-6px,-5px) rotate(2deg) }
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8dc8fc"/><stop offset=".6" stop-color="#d3efff"/><stop offset="1" stop-color="#fff4d2"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffadc"/><stop offset="1" stop-color="#ffd38b"/></linearGradient>
+    <linearGradient id="red" x2=".4" y2="1"><stop stop-color="#ff8c55"/><stop offset=".5" stop-color="#ff6041"/><stop offset="1" stop-color="#e6432e"/></linearGradient>
+    <clipPath id="frame"><rect width="1280" height="336" rx="24"/></clipPath>
+    <path id="pine" d="M0 0 -4 11 -2 10 -7 18 -4 17 -10 28 10 28 4 17 7 18 2 10 4 11Z"/>
+    <g id="grove">
+      <use href="#pine" transform="translate(0 6) scale(.7)"/><use href="#pine" x="11"/><use href="#pine" transform="translate(24 9) scale(.75)"/><use href="#pine" transform="translate(33 2) scale(.95)"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="336" fill="url(#sky)"/>
+    <circle cx="832" cy="227" r="68" fill="url(#sun)"/>
+    <g fill="#fff" opacity=".7">
+      <path d="M-40 72q12-31 56-27 16-25 41-14 24-40 80-12 28-5 46 17L-40 57Z" opacity=".45"/>
+      <path d="M552 47q8-9 39-10 29-23 65-12 27-9 51 2 41-1 57 5Z" opacity=".52"/>
+      <path d="M1123 128q8-18 47-21 11-23 38-18 21-42 63-34 23-23 68-9v79Z"/>
+      <path d="M1154 145l158-12v8Z"/>
+      <path d="M-10 240q43-40 92-16 28-13 47 3 32-3 66 16Z"/>
+      <path d="M410 248q12-11 45-12 15-19 36-16 36-24 74-4 44-2 53 11 35-4 51 4Z"/>
+      <path d="M648 205q21-12 41-12 18-16 48-6 27-4 41 6l76 4Z"/>
+    </g>
+    <path fill="#a0c8e7" d="M0 252l94-13 165 38 124-18 41 5 155-24 78 12 65-33 29 7 37-14 39 10 62-33 90 47 136-52 34 10 90-44 41 15v171H0Z"/>
+    <path fill="#739fda" d="M0 227l87 22 38-4 128 45 91-13 69 5 110-27 29 4 98-32 14 7 42-11 66 30 93-39 43 14 60 23 96-34 24 2 47-33 34 15 50-47 61 22v160H0Z"/>
+    <path fill="#5683cc" d="M0 240l127 24 89 38 216-2 71-21 76 3 45-8 53-25 26-1 28-18 26 8 40-27 30 11 26-4 33 13 51-23 53 21 50-10 82-54 65 15 33-22 60 14v164H0Z"/>
+    <path fill="#e6f4ff" d="M730 257l67-46 30 11 26-4 33 13-46-4-21 9-14-10-11 6 3-10-26 21 4-8ZM1040 219l82-54 65 15 33-22 60 14v14l-47-4-19 17 1-26-41 31-9-12-21 5-20-17-23 27 4-15Z"/>
+    <path fill="#315eb2" d="M0 241l74 16 20 13 58 8 80 33 105 7 113-21 70 1 89-20 65 6 95-28 19 4 23-5 80 15 89-32 81 7 70-37 19 3 45-14 85-37v176H0Z"/>
+    <path fill="#234489" d="M0 250l64 21 95 13 102 32 163 14 100-16 79-3 159-33 53 15 85-12 59-22 73 9 129-42 58-2 61-27v139H0Z"/>
+    <g fill="#112e66">
+      <path d="M0 263l160 40 92 18 154 15H0Zm976 73 58-18 56-29 81-24 109-44v115Z"/>
+      <use href="#grove" transform="translate(-4 239) skewY(15) scale(1.1)"/>
+      <use href="#grove" transform="translate(39 259) skewY(15) scale(.72)"/>
+      <use href="#grove" transform="translate(66 266) skewY(15) scale(.7)"/>
+      <use href="#grove" transform="translate(112 281) skewY(15) scale(.5)"/>
+      <use href="#grove" transform="translate(1176 241) skewY(-21) scale(.94)"/>
+      <use href="#grove" transform="translate(1215 220) skewY(-21) scale(1.23)"/>
+      <use href="#grove" transform="translate(1260 198) skewY(-21) scale(1.35)"/>
+      <use href="#grove" transform="translate(1110 271) skewY(-20) scale(.55)"/>
+    </g>
+    <text x="64" y="139" font-size="80" font-weight="700" letter-spacing="-2">Skydive Handoff</text>
+    <text x="71" y="197" font-size="32" font-weight="600" letter-spacing="1.2" class="tagline">聊好的方案，不用再讲一遍。</text>
+    <path d="M518 185C618 211 739 177 777 134S750 65 738 108 803 157 844 95" fill="none" stroke="#2d5c9e" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 10"/>
+    <g transform="translate(837 73) rotate(-16)">
+      <path fill="#fff" d="M0 0 54-5 10 29 12 15Z"/>
+      <path fill="#527bce" d="M12 15 54-5 10 29Z"/>
+      <path fill="#ecf7ff" d="M54-5 19 18 36 33Z"/>
+    </g>
+    <g transform="translate(1046 120) rotate(10)">
+      <g class="chute">
+        <g stroke="#233969" stroke-width="2.7" fill="none">
+          <path d="M-124 13 -56 110 -83 6M-56 110 -27 4M56 110 27 4M82 5 56 110 124 13"/>
+        </g>
+        <path fill="#ffe3c0" d="M-128 17Q-124-80 0-97 114-85 128 17Q0 54-128 17"/>
+        <path fill="url(#red)" d="M-128 17C-136-33-85-100 0-100S137-36 128 17Q108-3 84 14Q60-5 28 13Q0-7-28 13Q-60-5-84 14Q-108-3-128 17Z"/>
+        <path fill="#fff8e4" d="M-84 14Q-89-69 0-100Q-28-82-28 13Q-60-5-84 14M84 14Q89-69 0-100Q28-82 28 13Q60-5 84 14"/>
+        <path d="M-81-64q29-25 65-28" fill="none" stroke="#ffeac5" opacity=".65" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(-76 98)">
+          <rect width="152" height="92" rx="14" y="6" fill="#142e62" opacity=".45"/>
+          <rect width="152" height="92" rx="14" fill="#fffdf6" stroke="#192f56" stroke-width="3"/>
+          <circle cx="19" cy="13" r="4" fill="#243b68"/><circle cx="133" cy="13" r="4" fill="#243b68"/>
+          <path stroke="#344fc2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" d="m18 40 7 7 13-16M18 67l7 7 13-16"/>
+          <path stroke="#253b6d" stroke-width="8" stroke-linecap="round" d="M54 39h73M54 66h47"/>
+          <path stroke="#253b6d" stroke-width="3" d="M16 0l3 13M136 0l-3 13"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
