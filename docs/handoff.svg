@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="224" viewBox="0 0 960 224" role="img" aria-labelledby="title desc">
+  <title id="title">How a Skydive handoff works</title>
+  <desc id="desc">ChatGPT or Codex writes a task card. You review it and start Skydive. You send the reviewed report back to the same conversation for the next decision.</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-anchor: middle }
+    .paper { fill: #f4f7ff }
+    .ink { fill: #132c4b; font-size: 25px; font-weight: 700 }
+    .caption { fill: #455b78; font-size: 20px }
+    .out { color: #3649bb }
+    .back { color: #08735e }
+    .route { font-size: 20px; font-weight: 600; fill: currentColor }
+    .compact { display: none }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #151e30 }
+      .ink { fill: #f0f4ff }
+      .caption { fill: #becce6 }
+      .out { color: #adbcff }
+      .back { color: #74dfc7 }
+    }
+    @media (max-width: 579px) {
+      .full { display: none }
+      .compact { display: inline }
+      .route { font-size: 32px }
+      .ink { font-size: 36px }
+    }
+  </style>
+  <defs>
+    <g id="arrow" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-87 0H87M75-11 87 0 75 11"/>
+    </g>
+    <g id="roles" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+      <circle cx="140" r="44" fill="#dfe6ff"/>
+      <path d="M125-19H155Q164-19 164-10V7Q164 15 155 15H141L128 25V15H125Q116 15 116 7V-10Q116-19 125-19ZM128-7H152M128 3H143" stroke="#3346b8"/>
+      <circle cx="480" r="44" fill="#384bc0"/>
+      <g stroke="#fff">
+        <circle cx="478" cy="-9" r="11"/>
+        <path d="M457 19Q457 4 478 4Q484 4 487 6M484 16L491 23 505 8"/>
+      </g>
+      <circle cx="820" r="44" fill="#d5f4ef"/>
+      <g stroke="#086856">
+        <path d="M816 15H801Q796 15 796 10V-14Q796-19 801-19H839Q844-19 844-14V-2M796-8H844"/>
+        <path d="M822 0 845 10 835 13 831 24Z" fill="#fff"/>
+      </g>
+    </g>
+  </defs>
+  <rect class="paper" width="960" height="224" rx="20"/>
+  <g class="full">
+    <use href="#roles" y="78"/>
+    <g class="ink">
+      <text x="140" y="163">ChatGPT / Codex</text>
+      <text x="480" y="163">You</text>
+      <text x="820" y="163">Skydive</text>
+    </g>
+    <g class="caption">
+      <text x="140" y="194">Plan and replan</text>
+      <text x="480" y="194">Review and decide</text>
+      <text x="820" y="194">Operate the app</text>
+    </g>
+  </g>
+  <g class="compact">
+    <use href="#roles" y="87"/>
+    <g class="ink">
+      <text x="140" y="184">Planner</text>
+      <text x="480" y="184">You</text>
+      <text x="820" y="184">Skydive</text>
+    </g>
+  </g>
+  <g class="route out">
+    <use href="#arrow" x="310" y="66"/>
+    <use href="#arrow" x="650" y="66"/>
+    <text x="310" y="44">Task card</text>
+    <text x="650" y="44">Start round</text>
+  </g>
+  <g class="route back">
+    <use href="#arrow" transform="translate(650 101) rotate(180)"/>
+    <use href="#arrow" transform="translate(310 101) rotate(180)"/>
+    <text x="310" y="134" class="full">Send report</text>
+    <text x="650" y="134" class="full">Draft report</text>
+    <text x="310" y="155" class="compact">Send</text>
+    <text x="650" y="155" class="compact">Report</text>
+  </g>
+</svg>

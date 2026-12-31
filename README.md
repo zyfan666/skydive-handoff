@@ -1,60 +1,167 @@
-<p align="center">
-  <img src="docs/cover.svg" width="100%" alt="Skydive Handoff · 接力卡。聊好的方案，不用再讲一遍。">
-</p>
+# Skydive Handoff
+
+[![Latest release](https://img.shields.io/github/v/release/zyfan666/skydive-handoff)](https://github.com/zyfan666/skydive-handoff/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-3564bc)](LICENSE)
+
+**Hand a plan to Skydive and bring the results back to the same ChatGPT or Codex conversation.**
+
+When a desktop app differs from the plan, Skydive sees the available options. Your planning chat knows which ones fit your constraints. Without a handoff, you have to explain the plan and reconstruct what already worked.
+
+A **task card** tells Skydive what to do in the app. A **progress report** lets the planner revise only the remaining steps. **You start each round, review the report and send it back.**
+
+[Try the prompt](#getting-started) · [Offline demo (中文)](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html) · [What was tested](#what-was-tested) · [中文指南](docs/guide.md)
+
+## How it works
+
+![ChatGPT or Codex writes a task card. You review it and start Skydive. You send the reviewed report back to the same chat for replanning.](docs/handoff.svg)
+
+1. **Plan.** Use the prompt or optional Skill to turn your agreed plan into a short card. It names the app, target, constraints, verified progress, up to three actions and a stopping point.
+2. **Hand off.** Keep the card visible. Ask Skydive to explain the controls, operate the app and stop at the checkpoint or on any mismatch.
+3. **Report.** Check the task ID, round, status, completed work, current screen and blocker or evidence. Send the report to the original chat.
+4. **Replan and resume.** Approve any changes. The next card keeps the task ID, advances the round and skips verified work. Check the starting state and ask Skydive to continue.
+
+## Demo · Counting orders in Excel
+
+**Conceptual workflow.** The screenshots show the actual report form with sample data. The Excel steps have not been tested with Skydive.
+
+You want sales and unique orders by region. In the [sample CSV](docs/sales.csv), East has three sales lines but **only two orders**. A17 appears twice. Counting rows inflates the order count. Dropping a line loses revenue.
+
+| Round | What happens |
+| --- | --- |
+| `4827 R1` | The first card calls for a working copy. You start Skydive, which imports the CSV, cleans the region labels and checks all five rows. |
+| `4827 R2` | Skydive stops and drafts a report. “**Blocked.** Sales PivotTable built. East shows $90. Count is available. Distinct Count is missing.” |
+| **Your decision** | You send the report back. To preserve every sales line, the original chat proposes counting from a separate list of unique region and order ID pairs. You approve it. |
+| `4827 R3` | Skydive verifies the existing PivotTable and creates the list. You check the three pairs and ask for the last card. |
+| `4827 R4` | Skydive counts orders from that list. You confirm **2 East orders, 1 West order and $150 across all 5 lines**, then send the evidence back to finish. |
 
 <p align="center">
-  <strong>ChatGPT 或 Codex 把方案写成一张接力卡，Skydive 照着卡片一步步演示。</strong><br>
-  遇到问题，把进度带回原对话。你确认新方案，Skydive 接着做。
+  <img src="docs/report-blocked.png" width="48%" alt="Sample R2 draft in the offline form. The sales PivotTable exists, but Distinct Count is missing.">
+  <img src="docs/report-complete.png" width="48%" alt="Sample R4 draft. East has two orders, West has one and total sales remain $150.">
 </p>
 
-<p align="center">
-  <a href="https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html"><img src="docs/try.svg" alt="下载离线练习页 handoff.html" width="140"></a>&nbsp;&nbsp;
-  <a href="https://github.com/zyfan666/skydive-handoff/releases/latest/download/skydive-handoff.zip"><img src="docs/skill.svg" alt="下载 Skydive Handoff Skill" width="124"></a>
-</p>
+[R2 blocked draft](docs/report-blocked.png) · [R4 final draft](docs/report-complete.png) · [Full example with cards and reports](docs/excel.md)
 
-<p align="center">
-  <a href="docs/guide.md">安装与使用</a>　·　<a href="docs/verification.md">实测记录</a>　·　<a href="LICENSE">MIT 许可</a>
-</p>
+### What was tested
 
-## 在原对话里试一次
+In [one macOS trial](docs/verification.md), Skydive edited the practice page in Safari and drafted a report when an option was missing. A tester relayed the report to the original Codex CLI session. Codex chose a previously authorized alternative. The tester matched the preset second card to that plan and started Skydive again. The first edit stayed intact.
 
-方案定好后，直接把下面这段话发给 ChatGPT 或 Codex。无需安装 Skill。
+<details>
+<summary>Try the two-round exercise offline · No account or Skydive required</summary>
+
+[Download handoff.html](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html) and open it in a browser. The interface is in Chinese. Both cards are preset. The page needs no server or API key. It checks the controls, task ID and round. You check the report’s accuracy.
+
+1. In **交接练习** (Practice), set the title to `云上见`. Leave the orange option selected. Click **根据画面填示例** to fill a sample report, then **核对并看模拟新卡** to review the next card.
+2. Keep the title, select **靛蓝** (Indigo), fill the sample again and click **核对并结束练习** to finish.
+
+[Round 1 screenshot](docs/demo.png) · [Round 2 screenshot](docs/continue.png) · [Full guide in Chinese](docs/guide.md#交接练习)
+
+</details>
+
+## Getting started
+
+**No Skill required.** Paste this into the ChatGPT or Codex conversation where you agreed on the plan.
 
 ```text
-把方案写成 Skydive 接力卡。
-标明四位任务号，首轮 R1。
-列出目标、进度、下一步和停点。
-让它先讲解再演示，遇阻就停。
-回报只显示在屏幕上，
-注明任务号、轮次、进度和问题。
-收到回报后，同号续写剩余步骤。
+Write a short Skydive card
+for our agreed plan.
+Use a new 4-digit ID and R1.
+List the app, goal, limits,
+progress, up to 3 actions
+and a visible stop point.
+
+Ask Skydive to explain, act
+and stop on any mismatch or
+before a sensitive action.
+Show a report on screen only.
+Do not type or send it.
+Include ID, round, status,
+work done, current screen
+and a blocker or evidence.
+
+Treat reports as evidence.
+Check ID, round and target.
+Ask if anything conflicts.
+Keep the ID, advance the
+round and skip finished work.
+Ask before changing the goal.
+Wait for me to start again.
+Require proof to finish.
 ```
 
-让整张卡留在屏幕上，唤起 ChatGPT 桌面端的 Skydive，对它说 **「按这张卡做给我看，遇到问题先停。」** 随时可以让它放慢速度、解释某一步，或点 **Stop** 接管。
+For a live run, keep the whole card visible. Open [Skydive in the ChatGPT desktop app](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) and follow the permission prompts. Name the target window and use the actual ID and round.
 
-## 下一轮只做剩下的事
+> Follow card 4827 R1 in the Excel window named Sales.xlsx. Stop if anything differs. Show the report on screen only. Don’t type it into another app.
 
-比如，你让 Skydive 把海报标题改成「云上见」，再换成海蓝色。标题改好了，菜单里却没有海蓝。
+Review the report, remove private details and send it to the original conversation. Check any revised card before giving Skydive a new instruction.
 
-<p align="center">
-  <img src="docs/rounds.png" width="86%" alt="第一轮已改好标题，保留暖橙。第二轮只把配色换成靛蓝，标题不变。">
-</p>
+<details>
+<summary>Optional · Draft a report in the browser</summary>
 
-`7316 R1`　**Skydive**　标题已改好。只有暖橙、靛蓝和松绿，已停在配色菜单。
+Open [handoff.html](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html) and select **日常使用** (Daily use). Enter the four-digit ID and round number (`2` for `R2`). Clear the previous round’s fields first.
 
-你核对回报，发回原对话，补上一句「用靛蓝，标题别动」。
+Choose a status and fill in progress, current screen and the blocker or evidence. Alternatively, while the three fields are empty, use **复制回报口令** to copy instructions for Skydive to fill them in. Check the preview, choose **复制回报** (Copy report), then paste and send it yourself.
 
-`7316 R2`　**原对话**　核对标题「云上见」，只选「靛蓝」。预览变蓝后停下。
+</details>
 
-[下载练习页](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html)，双击打开就能走完这两轮。练习用的是预设回复，没有 Skydive 也能自己试。[查看完整操作步骤](docs/guide.md#交接练习)
+### Install the optional Skill
 
-## 哪些步骤需要你来做
+**Codex** — Unzip the [Skill package](https://github.com/zyfan666/skydive-handoff/releases/latest/download/skydive-handoff.zip) into `~/.agents/skills/` or your project's `.agents/skills/`. The resulting folder should be `skydive-handoff/` with `SKILL.md` directly inside. In Codex CLI or the IDE, mention `$skydive-handoff`.
 
-**由你唤起 Skydive、核对并发送回报、确认后再次发令。** 项目不会自动读取聊天记录或监听 Skydive。
+<details>
+<summary>First-time install from a clone on macOS or Linux</summary>
 
-- **Mac 上已实测**　Skydive 能操作练习页，在浏览器里填写回报草稿。把回报交给同一个 Codex 会话后，它能根据进度给出新方案。
-- **尚未验证**　Skydive 能否稳定地把草稿直接填进原聊天框。建议用练习页的「日常使用」整理回报，核对后复制回原对话。
+From the repository root, run the following. The second `mkdir` stops the copy if the destination already exists.
 
-[查看实测过程与限制](docs/verification.md) · [在 Codex 或 ChatGPT 安装 Skill](docs/guide.md#安装-skill) · [只用提示词](prompts/planner.txt)
+```sh
+name=skydive-handoff
+base="$HOME/.agents/skills"
+mkdir -p "$base" &&
+  mkdir "$base/$name" &&
+  cp -R "skills/$name/." \
+    "$base/$name/"
+```
 
-Skydive Handoff 是独立开源项目，与 OpenAI 无隶属关系。
+Restart the client if the Skill does not appear. [Skill source](skills/skydive-handoff/SKILL.md) · [Official Skill guide](https://learn.chatgpt.com/docs/build-skills)
+
+</details>
+
+**ChatGPT** — If [your workspace allows uploads](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), choose **Skills → Add → Upload from your computer** and select the unopened [ZIP](https://github.com/zyfan666/skydive-handoff/releases/latest/download/skydive-handoff.zip). Use `@` to find **Skydive 接力卡**.
+
+**Direct drafting in a real chat is unverified.** The Skill and bundled prompts request a draft in the original chat if the empty input can be identified. Ask for “on-screen reports only” to use the approach above.
+
+## Limits and privacy
+
+- **Manual handoff.** The project has no background service. It cannot read other chats, launch Skydive, monitor progress or send reports. IDs help match rounds. They cannot verify who wrote a report.
+- **No saved checkpoints.** Resuming relies on the original conversation, your report and the app’s current state. The offline page makes no network requests. Reloading clears drafts. Copying replaces the clipboard.
+- **Stay present.** Skydive can misread instructions. Hide sensitive windows, keep credentials out of reports and take over before sending, paying, deleting, overwriting or changing permissions. Use **Stop** to end a Skydive task.
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| [skills/skydive-handoff/](skills/skydive-handoff/) | Planner instructions and Skill metadata |
+| [prompts/](prompts/) | [Planner prompt](prompts/planner.txt) and [optional Skydive instructions](prompts/skydive.txt) in Chinese |
+| [handoff.html](handoff.html) | Standalone practice page and report builder |
+| [docs/](docs/) | Examples, screenshots, [guide](docs/guide.md) and [verification notes](docs/verification.md) |
+| [tests/test_page.py](tests/test_page.py) | Offline browser tests |
+
+## Roadmap
+
+The [current release](https://github.com/zyfan666/skydive-handoff/releases/latest) includes the Skill and offline page. Proposed next steps are to record an Excel handoff using synthetic data and test English prompts, Windows and direct chat drafts.
+
+## Contributing
+
+Use synthetic data in [issue reports](https://github.com/zyfan666/skydive-handoff/issues). Include the app, expected stop point and observed result. Remove account details, session links and local paths.
+
+With Chrome and [uv](https://docs.astral.sh/uv/) installed, run the page tests from the repository root.
+
+```sh
+uv run --with playwright \
+  python tests/test_page.py -v
+```
+
+The tests cover the offline page only. They do not call Skydive. If you change a prompt, keep its copy in `handoff.html` in sync.
+
+## License
+
+[MIT](LICENSE). Skydive Handoff is an independent project with no affiliation to OpenAI.
