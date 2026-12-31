@@ -1,5 +1,7 @@
 # Skydive Handoff
 
+**English** | [简体中文](README.zh-CN.md)
+
 [![Latest release](https://img.shields.io/github/v/release/zyfan666/skydive-handoff)](https://github.com/zyfan666/skydive-handoff/releases/latest)
 [![MIT license](https://img.shields.io/badge/license-MIT-3564bc)](LICENSE)
 
@@ -9,7 +11,7 @@ When a desktop app differs from the plan, Skydive sees the available options. Yo
 
 A **task card** tells Skydive what to do in the app. A **progress report** lets the planner revise only the remaining steps. **You start each round, review the report and send it back.**
 
-[Try the prompt](#getting-started) · [Offline demo (中文)](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html) · [What was tested](#what-was-tested) · [中文指南](docs/guide.md)
+[Try the prompt](#getting-started) · [Offline demo (中文)](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html) · [What was tested](#what-was-tested) · [User guide](docs/guide.en.md)
 
 ## How it works
 
@@ -43,7 +45,7 @@ You want sales and unique orders by region. In the [sample CSV](docs/sales.csv),
 
 ### What was tested
 
-In [one macOS trial](docs/verification.md), Skydive edited the practice page in Safari and drafted a report when an option was missing. A tester relayed the report to the original Codex CLI session. Codex chose a previously authorized alternative. The tester matched the preset second card to that plan and started Skydive again. The first edit stayed intact.
+In [one macOS trial](docs/verification.en.md), Skydive edited the practice page in Safari and drafted a report when an option was missing. A tester relayed the report to the original Codex CLI session. Codex chose a previously authorized alternative. The tester matched the preset second card to that plan and started Skydive again. The first edit stayed intact.
 
 <details>
 <summary>Try the two-round exercise offline · No account or Skydive required</summary>
@@ -53,7 +55,7 @@ In [one macOS trial](docs/verification.md), Skydive edited the practice page in 
 1. In **交接练习** (Practice), set the title to `云上见`. Leave the orange option selected. Click **根据画面填示例** to fill a sample report, then **核对并看模拟新卡** to review the next card.
 2. Keep the title, select **靛蓝** (Indigo), fill the sample again and click **核对并结束练习** to finish.
 
-[Round 1 screenshot](docs/demo.png) · [Round 2 screenshot](docs/continue.png) · [Full guide in Chinese](docs/guide.md#交接练习)
+[Round 1 screenshot](docs/demo.png) · [Round 2 screenshot](docs/continue.png) · [Full practice instructions](docs/guide.en.md#practice-offline)
 
 </details>
 
@@ -154,7 +156,7 @@ Restart the client if the Skill does not appear. [Skill source](skills/skydive-h
 | [skills/](skills/) | [Skydive Handoff](skills/skydive-handoff/) planner instructions and Skill metadata |
 | [prompts/](prompts/) | [Planner prompt](prompts/planner.txt) and [optional Skydive instructions](prompts/skydive.txt) in Chinese |
 | [handoff.html](handoff.html) | Standalone practice page and report builder |
-| [docs/](docs/) | Examples, screenshots, [guide](docs/guide.md) and [verification notes](docs/verification.md) |
+| [docs/](docs/) | Examples, screenshots, [guide](docs/guide.en.md) and [verification notes](docs/verification.en.md) |
 | [tests/](tests/) | [Offline browser tests](tests/test_page.py) |
 
 ## Roadmap
@@ -163,7 +165,7 @@ The [current release](https://github.com/zyfan666/skydive-handoff/releases/lates
 
 ## Contributing
 
-Use synthetic data in [issue reports](https://github.com/zyfan666/skydive-handoff/issues). Include the app, expected stop point and observed result. Remove account details, session links and local paths.
+Use synthetic data in [issue reports](https://github.com/zyfan666/skydive-handoff/issues). Include the app, expected stop point and observed result. Remove account details, session links and local paths. For documentation changes, update both languages and check the links between them.
 
 With Chrome and [uv](https://docs.astral.sh/uv/) installed, run the page tests from the repository root.
 

@@ -1,6 +1,8 @@
 # Excel walkthrough · Five lines, three orders
 
-[Back to the README](../README.md) · [Sample CSV](sales.csv) · [macOS practice page trial](verification.md)
+**English** | [简体中文](excel.zh-CN.md)
+
+[Back to the README](../README.md) · [Sample CSV](sales.csv) · [macOS practice page trial](verification.en.md)
 
 **This is a worked example using synthetic data.** The cards and reports below illustrate what to exchange. No Excel session was recorded or verified. You can check the arithmetic by hand.
 

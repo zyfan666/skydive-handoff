@@ -1,6 +1,8 @@
 # Skydive Handoff 使用指南
 
-[返回项目首页](../README.md) · [下载练习页](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html) · [下载 Skill](https://github.com/zyfan666/skydive-handoff/releases/latest/download/skydive-handoff.zip) · [实测记录](verification.md)
+[English](guide.en.md) | **简体中文**
+
+[中文首页](../README.zh-CN.md) · [Excel 示例](excel.zh-CN.md) · [下载练习页](https://github.com/zyfan666/skydive-handoff/releases/latest/download/handoff.html) · [下载 Skill](https://github.com/zyfan666/skydive-handoff/releases/latest/download/skydive-handoff.zip) · [实测记录](verification.md)
 
 想先看看效果，可以[练习两轮](#交接练习)。已有方案时，直接从[原对话出卡](#从原对话出卡)。经常使用再[安装 Skill](#安装-skill)。
 
@@ -25,14 +27,21 @@
 
 ## 从原对话出卡
 
-在 ChatGPT 或 Codex 里定好方案后，打开离线页的「日常使用」，点「复制原对话提示词」，发到刚才的对话。也可直接使用[完整提示词](../prompts/planner.txt)。已安装 Skill 时，只需提及它并说明要求。
+在 ChatGPT 或 Codex 里定好方案后，可以直接用[首页的简短提示词](../README.zh-CN.md#快速开始)，让 Skydive 只在屏幕上显示回报。
+
+如果需要完整提示词，打开离线页的「日常使用」，点「复制原对话提示词」，发到刚才的对话。也可直接使用[完整提示词](../prompts/planner.txt)。已安装 Skill 时，只需提及它并说明要求。
 
 ```text
-用 $skydive-handoff 整理刚才的方案。
-让 Skydive 先指出关键按钮再慢慢做。
-遇到分歧先停，不要保存。
-只在屏幕显示回报，不在聊天框或终端输入。
+用 $skydive-handoff
+整理刚才的方案。
+让 Skydive 先说明按钮，
+再慢慢演示。遇阻就停。
+不要保存。回报只在
+屏幕上显示，别在聊天框
+或终端里输入。
 ```
+
+上面的示例要求只在屏幕上显示回报。Skill 和仓库里的完整提示词默认会让 Skydive 尝试在原对话的空输入框里起草回报，这种方式尚未实测。使用终端时，请明确要求只在屏幕上显示回报。
 
 检查这张卡的应用、对象、已完成部分、本轮动作和停点。窗口或工作表容易混淆时，补上名称。较长任务分成多轮。
 
@@ -83,10 +92,13 @@
 如果已克隆仓库，可从仓库根目录运行以下命令首次安装到个人 Codex。已有同名文件或目录时命令会停止，避免覆盖。
 
 ```sh
-dest="$HOME/.agents/skills/skydive-handoff"
-mkdir -p "$HOME/.agents/skills" &&
-  mkdir "$dest" &&
-  cp -R skills/skydive-handoff/. "$dest/"
+name=skydive-handoff
+dir=~/.agents/skills
+mkdir -p "$dir" &&
+mkdir "$dir/$name" &&
+cp -R \
+  "skills/$name/." \
+  "$dir/$name/"
 ```
 
 看不到技能时重启客户端再查找。卸载时移走刚才添加的目录即可。[查看源码](../skills/skydive-handoff/SKILL.md) · [官方技能指南](https://learn.chatgpt.com/docs/build-skills)
