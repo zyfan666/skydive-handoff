@@ -70,11 +70,13 @@ One option is to [copy unique records](https://support.microsoft.com/en-gb/excel
 > **Stop** — Show both summaries. Do not save or share.<br>
 > **Report** — Show the counts, totals and remaining row count on screen only.
 
-| Area | Lines | Orders | USD |
-| --- | ---: | ---: | ---: |
-| East | 3 | 2 | 90 |
-| West | 2 | 1 | 60 |
-| **Total** | **5** | **3** | **150** |
+Check that all five sales lines remain, three for East and two for West. Compare the two summaries with these expected figures.
+
+| Region | Orders | Sales (USD) |
+| --- | ---: | ---: |
+| East | 2 | 90 |
+| West | 1 | 60 |
+| **Total** | **3** | **150** |
 
 > **4827 R4 · Complete** — East has two orders and West has one. All five sales lines remain, totaling USD 150.
 

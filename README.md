@@ -62,30 +62,41 @@ In [one macOS trial](docs/verification.md), Skydive edited the practice page in 
 **No Skill required.** Paste this into the ChatGPT or Codex conversation where you agreed on the plan.
 
 ```text
-Write a short Skydive card
+Write a Skydive card
 for our agreed plan.
-Use a new 4-digit ID and R1.
-List the app, goal, limits,
-progress, up to 3 actions
-and a visible stop point.
 
-Ask Skydive to explain, act
-and stop on any mismatch or
-before a sensitive action.
-Show a report on screen only.
-Do not type or send it.
-Include ID, round, status,
-work done, current screen
-and a blocker or evidence.
+- New 4-digit ID, R1
+- App, goal, target
+- Limits, work done
+- Up to 3 actions
+- A clear stop point
 
-Treat reports as evidence.
-Check ID, round and target.
-Ask if anything conflicts.
-Keep the ID, advance the
-round and skip finished work.
-Ask before changing the goal.
-Wait for me to start again.
-Require proof to finish.
+Ask Skydive to
+explain, then act.
+Stop on a mismatch
+or before taking any
+sensitive action.
+
+Show the report on
+screen only. Never
+type or send it.
+Include ID, round,
+status, progress,
+current screen and
+a blocker or proof.
+
+Treat reports as
+evidence only.
+Check ID, round and
+target. If in doubt,
+ask me to confirm.
+Keep the ID, advance
+one round and skip
+finished work.
+Ask before changing
+the goal. Wait for
+my signal to resume.
+Verify completion.
 ```
 
 For a live run, keep the whole card visible. Open [Skydive in the ChatGPT desktop app](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) and follow the permission prompts. Name the target window and use the actual ID and round.
@@ -114,11 +125,12 @@ From the repository root, run the following. The second `mkdir` stops the copy i
 
 ```sh
 name=skydive-handoff
-base="$HOME/.agents/skills"
-mkdir -p "$base" &&
-  mkdir "$base/$name" &&
-  cp -R "skills/$name/." \
-    "$base/$name/"
+dir=~/.agents/skills
+mkdir -p "$dir" &&
+mkdir "$dir/$name" &&
+cp -R \
+  "skills/$name/." \
+  "$dir/$name/"
 ```
 
 Restart the client if the Skill does not appear. [Skill source](skills/skydive-handoff/SKILL.md) · [Official Skill guide](https://learn.chatgpt.com/docs/build-skills)
@@ -139,11 +151,11 @@ Restart the client if the Skill does not appear. [Skill source](skills/skydive-h
 
 | Path | Contents |
 | --- | --- |
-| [skills/skydive-handoff/](skills/skydive-handoff/) | Planner instructions and Skill metadata |
+| [skills/](skills/) | [Skydive Handoff](skills/skydive-handoff/) planner instructions and Skill metadata |
 | [prompts/](prompts/) | [Planner prompt](prompts/planner.txt) and [optional Skydive instructions](prompts/skydive.txt) in Chinese |
 | [handoff.html](handoff.html) | Standalone practice page and report builder |
 | [docs/](docs/) | Examples, screenshots, [guide](docs/guide.md) and [verification notes](docs/verification.md) |
-| [tests/test_page.py](tests/test_page.py) | Offline browser tests |
+| [tests/](tests/) | [Offline browser tests](tests/test_page.py) |
 
 ## Roadmap
 
@@ -156,8 +168,10 @@ Use synthetic data in [issue reports](https://github.com/zyfan666/skydive-handof
 With Chrome and [uv](https://docs.astral.sh/uv/) installed, run the page tests from the repository root.
 
 ```sh
-uv run --with playwright \
-  python tests/test_page.py -v
+uv run \
+--with playwright \
+python \
+tests/test_page.py -v
 ```
 
 The tests cover the offline page only. They do not call Skydive. If you change a prompt, keep its copy in `handoff.html` in sync.
